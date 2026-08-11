@@ -32,7 +32,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', objects: satelliteService.satellites.size });
 });
 
-app.use('/api/satellites', require('../server/routes/satellites'));
+app.use('/api/satellites', require('../routes/satellites'));
 
 app.listen(PORT, () => {
   console.log('🚀 Бэкенд: http://localhost:' + PORT);
