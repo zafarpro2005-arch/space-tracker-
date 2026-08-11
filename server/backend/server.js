@@ -7,7 +7,7 @@ const PORT = 3001;
 app.use(cors());
 app.use(express.json());
 
-const satelliteService = require('../server/services/satellitePositionService');
+const satelliteService = require('../services/satellitePositionService');
 
 (async () => {
   try {
@@ -15,7 +15,7 @@ const satelliteService = require('../server/services/satellitePositionService');
     
     if (activeSats.length === 0) {
       console.log('⚠️ Источники недоступны, загружаем локальные данные...');
-      const tlePath = path.join(__dirname, '..', 'server', 'data', 'tle_full.txt');
+      const tlePath = path.join(__dirname, '..',  'data', 'tle_full.txt');
       const fileSats = await satelliteService.loadTLEFromFile(tlePath);
       satelliteService.initializeSatellites(fileSats);
     } else {
