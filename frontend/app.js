@@ -168,7 +168,7 @@ function createPassPanel() {
     observerLon = parseFloat(lonInput.value) || 37.61;
     resultDiv.innerHTML = 'Загрузка...';
     try {
-      const res = await fetch('http://localhost:3001/api/satellites/passes', {
+      const res = await fetch('https://space-tracker-server.onrender.com/api/satellites/passes', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ latitude: observerLat, longitude: observerLon, minElevation: 5, hoursAhead: 6 })
       });
@@ -189,7 +189,7 @@ function createPassPanel() {
 async function checkPassesForNotify() {
   if (!notifyEnabled) return;
   try {
-    const res = await fetch('http://localhost:3001/api/satellites/passes', {
+    const res = await fetch('https://space-tracker-server.onrender.com/api/satellites/passes', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ latitude: observerLat, longitude: observerLon, minElevation: 10, hoursAhead: 1 })
     });
@@ -288,7 +288,7 @@ window.toggleFavorite = toggleFavorite;
 
 async function loadSats() {
   try {
-    const res = await fetch('http://localhost:3001/api/satellites/positions');
+    const res = await fetch('https://space-tracker-server.onrender.com/api/satellites/positions');
     const json = await res.json();
     if (!json.data) return;
     sats = json.data.map(s => ({
