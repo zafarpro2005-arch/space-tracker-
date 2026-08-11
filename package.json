@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "satellite.js": "^7.1.0",
+    "three-geojson-geometry": "^2.1.1"
+  }
+}

@@ -1,0 +1,29 @@
+а5<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Tracker</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial; background: #000; color: #fff; overflow: hidden; }
+    #app { display: flex; height: 100vh; }
+    #globe-container { flex: 1; position: relative; }
+    #sidebar { width: 350px; background: rgba(10,10,20,0.95); padding: 20px; overflow-y: auto; border-left: 1px solid #333; }
+    h2 { margin-bottom: 20px; color: #4CAF50; }
+    .satellite-card { background: #1a1a2e; border: 1px solid #333; border-radius: 8px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
+    .satellite-card:hover { background: #2a2a3e; }
+    .info-panel { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.8); padding: 15px; border-radius: 10px; z-index: 10; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="globe-container">
+      <div class="info-panel"><h3>Space Tracker</h3><p id="sat-count">Загрузка...</p></div>
+    </div>
+    <div id="sidebar"><h2>Спутники</h2><div id="satellites-list"></div></div>
+  </div>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
